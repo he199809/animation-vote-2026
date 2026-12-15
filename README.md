@@ -14,3 +14,6 @@ GitHub Pages main 根目录，Cloudflare Worker 由 GitHub 自动部署，D1 绑
 
 ## 新一轮投票（round2）
 移除苍兰诀2（ID 45），其余 ID 不变，共77部；2–6票，每 IP 一次。新榜单仅统计新表 ballots_round2，旧表原样归档，不再限制新一轮投票。旧页面请求必须刷新到新轮次，客户端使用新的回执及暂存键，避免旧选票误提交。分享图和复制链接使用 Cloudflare 入口。健康检查 web-v14-round2。不要删除或重建 ballots_round2 或更换密钥。
+
+## GitHub 主入口与 QQ 性能优化
+主入口及新生成二维码切回 https://he199809.github.io/animation-vote-2026/ 。Worker 仍为原 API，round2、77 部候选及计票表均不变。减少选中时 DOM 重建、延迟搜索、兼容旧 dialog、同凭证自动重试、快速数据库初始化；图片预览不等待远程图加载。health 版本 web-v15-github-qq。
