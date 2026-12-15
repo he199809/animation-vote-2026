@@ -177,7 +177,8 @@ function imageDataURL(b){return new Promise((resolve,reject)=>{const reader=new 
 async function sendImage(kind,token,b){
 if(!token||!b||!api())throw Error('缺少原图保存凭证，请重新生成图片。');
 const body=new Blob([kind+'\n'+token+'\n',b],{type:'text/plain'});
-const result=await fetchTimed(api()+'/api/image-save',{method:'POST',headers:{'Content-Type':'text/plain'},body},20000);
+let result=await fetchTimed(api()+'/api/image-save',{method:'POST',headers:{'Content-Type':'text/plain'},body},20000);
+if(kind==='personal'&&[404,415].includes(result.res.status))result=await fetchTimed(api()+'/api/poster',{method:'POST',headers:{'Content-Type':'image/png','X-Poster-Token':token},body:b},20000);
 if(!result.res.ok||typeof result.data.url!=='string'||!result.data.url.startsWith(api()+(kind==='rank'?'/api/rank-image/':'/api/poster/')))throw Error(result.data.error||'原图保存失败');
 return result.data.url;
 }
