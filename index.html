@@ -97,7 +97,7 @@ dialog[open]{z-index:50}dialog.fallback-dialog[open]{position:fixed;inset:50% au
 <section id="vote"><p id="networkVoted" class="notice" role="status" hidden>该网络在本轮已投票（QQ、微信及浏览器共用投票资格），可查看实时榜单。</p><h2 id="voteHeading">选择你的年度动画</h2><p class="sub" id="voteIntro">参选范围：2025年12月1日 — 2026年11月30日。请选择至少两部、最多六部。</p><div id="receiptBrowse" class="browse-notice" hidden><div><strong>✓ 本轮投票已完成</strong><p>可继续浏览、搜索和筛选候选作品；已投作品保留标记，选票不能修改。</p></div><button id="goPoster" class="btn">查看我的分享图</button></div><input class="search" id="search" type="search" placeholder="搜索动画名称，例如：剑来" aria-label="搜索动画名称"><div id="filters" class="filters"></div><div class="list-head"><span id="matches"></span><button id="only" class="linkbtn" aria-pressed="false">只看已选</button></div><div id="cards" class="cards"></div><p class="fine">无需登录，同一公网 IP 或 IPv6 /64 网段限提交一次，每部限投一票。共享网络可能共用投票资格。本轮重新开放投票；请选择 2–6 部。跨 QQ、微信以服务器收到的网络地址统一去重；不同网络出口无法保证识别同一人。海报不包含 IP 地址。QQ 等内置浏览器可能自动上传海报以便长按保存，原图链接无预设失效时间，获得链接的人可长期查看；请按需分享。</p></section>
 <section id="rankPanel" hidden><h2>年度十佳 · 实时榜单</h2><div class="summary"><div class="metric"><small>有效选票</small><b id="voters">—</b></div><div class="metric"><small>累计票数</small><b id="total">—</b></div></div><div class="actions rank-actions"><button id="refresh" class="btn">刷新榜单</button><button id="rankShare" type="button" class="btn primary">生成榜单分享图</button></div><p id="status" class="notice" role="status"></p><div id="rankExport" class="rank-export" hidden><div class="rank-export-head"><strong>实时榜单分享图</strong><button id="closeRankExport" type="button" class="btn subtle">收起</button></div><p class="save-hint">点击保存到相册，支持的手机将打开系统图片操作面板；若没有存储图像选项，可打开高清原图后长按保存。<br>图片为生成时的榜单快照，不会自动更新。</p><img id="rankPreview" alt="年度十佳国产动画实时榜单分享图"><div class="actions"><button id="rankDownload" type="button" class="btn primary" disabled>保存高清图片</button><button id="rankNativeShare" type="button" class="btn" hidden>分享图片</button><a id="rankOriginal" class="btn" hidden rel="noreferrer">打开高清原图</a><button id="rankCopyOriginal" type="button" class="btn" hidden>复制原图链接</button><button id="rankLocalDownload" type="button" class="btn">备用本地下载</button></div><p class="poster-note" id="rankImageSize"></p><p id="rankImageStatus" class="notice" role="status"></p></div><div id="ranking" class="ranking"></div><button type="button" class="btn primary rank-direct" id="rankShareBottom">生成榜单分享图</button><p class="fine">票数相同则并列；只统计有效选票。</p></section></main></div>
 <div id="dock" class="dock"><div class="shell dock-inner"><div class="dock-info"><div class="dock-top"><b id="count">已选 0 / 6</b><div class="dots" id="dots"></div></div><div id="chosen" class="chosen-names">至少选择两部作品</div></div><div class="actions"><button class="btn subtle" id="clear">清空</button><button class="btn primary" id="submit" disabled>提交选票</button></div></div></div>
-<dialog id="confirm"><h2>确认你的选票</h2><p class="sub">提交后不可修改。同一公网 IP 或同一 IPv6 /64 网段仅可提交一次。</p><ol id="choices" class="confirm-list"></ol><p class="error" id="err" role="alert"></p><p class="notice" id="pendingNotice" hidden>如果网络中断，系统会安全重试原选票，不会重复计票。</p><p class="network-tip" id="networkTip" hidden>国内网络偶尔波动，请勿重复刷新；已暂存的选票可以继续提交。</p><div class="actions"><button class="btn" id="cancel">返回修改</button><button class="btn primary" id="send">确认提交</button></div><div id="backupPanel" hidden><p class="network-tip">若普通提交失败，可以使用兼容提交。仍然是同一份选票，不会重复计票。</p><button type="button" class="btn" id="nativeSend">直接提交（QQ兼容模式）</button><p class="network-tip">兼容模式在后台直接显示投票结果，无需再跳回 GitHub。若网络完全无法连接后台，可稍后重试。</p></div></dialog>
+<dialog id="confirm"><h2>确认你的选票</h2><p class="sub">提交后不可修改。同一公网 IP 或同一 IPv6 /64 网段仅可提交一次。</p><ol id="choices" class="confirm-list"></ol><p class="error" id="err" role="alert"></p><p class="notice" id="pendingNotice" hidden>如果网络中断，系统会安全重试原选票，不会重复计票。</p><p class="network-tip" id="networkTip" hidden>国内网络偶尔波动，请勿重复刷新；已暂存的选票可以继续提交。</p><div class="actions"><button class="btn" id="cancel">返回修改</button><button class="btn primary" id="send">确认提交</button></div><div id="backupPanel" hidden><p class="network-tip">若普通提交失败，可以使用兼容提交。仍然是同一份选票，不会重复计票。</p><button type="button" class="btn" id="nativeSend">直接提交（QQ兼容模式）</button><button type="button" class="btn" id="checkReceipt">核实是否已计票</button><p class="network-tip">兼容模式在后台直接显示投票结果，无需再跳回 GitHub。若网络完全无法连接后台，可稍后重试。</p></div></dialog>
 <script>window.VOTE_API_BASE='https://animation-vote-2026.heli457715046.workers.dev';</script><script>(function(){
 var f=document.getElementById('basicBallot'),b=document.getElementById('basicVote'),n=document.getElementById('nativeFallback');if(!f)return;
 if(n&&!n.hidden){b.style.display='none';return;}
@@ -161,6 +161,15 @@ try{const result=attempt===0&&typeof fetch==='function'?await fetchTimed(url,{me
 if(attempt===0){$('send').textContent='网络波动，正在安全重试…';$('networkTip').hidden=false;await new Promise(r=>setTimeout(r,400))}
 }throw last||Error('网络连接失败')
 }
+async function recoverReceipt(payload){
+if(!payload||!/^[a-f0-9]{48}$/.test(payload.requestId)||!valid(payload.ids)||!api())return false;
+try{const {res,data}=await fetchTimed(api()+'/api/receipt',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({round:'round2',requestId:payload.requestId,ids:payload.ids})},6000);
+if(res.ok&&data.ok===true&&data.requestId===payload.requestId&&valid(data.ids)&&sameIds(data.ids,payload.ids)){
+if(pending&&pending.requestId===payload.requestId&&sameIds(pending.ids,payload.ids)&&!receipt){acceptReceipt(data.ids,data.posterToken);return true}
+return !!receipt
+}}catch{}return false
+}
+$('checkReceipt').onclick=async()=>{if(!pending||sending||nativeNavigating||receipt)return;$('checkReceipt').disabled=true;$('err').textContent='正在核实原选票是否已计入…';try{if(!await recoverReceipt(pending))$('err').textContent='暂未核实到成功回执。可能尚未计票或网络不可用，请安全重试原选票。'}finally{$('checkReceipt').disabled=false}};
 function ensurePending(){
 const ids=[...selected];if(!valid(ids)||blocked||receipt)return false;
 if(pending&&!sameIds(pending.ids,ids)){restorePending();$('err').textContent='请重试原选票，避免重复计票。';return false}
@@ -188,10 +197,10 @@ if(!pending.requestId){nativeSubmit();return}
 sending=true;$('send').disabled=true;$('nativeSend').disabled=true;$('cancel').disabled=true;$('send').textContent='正在提交…';$('err').textContent='';$('pendingNotice').hidden=false;$('networkTip').hidden=!inApp;render();
 try{
 const {res,data}=await sendVote(pending);
-if(!res.ok){if(inApp&&[408,429,500,502,503,504].includes(res.status)){nativeSubmit();return}handleVoteError(res.status,data);return}
+if(!res.ok){if([408,429,500,502,503,504].includes(res.status)){if(await recoverReceipt(pending))return;if(inApp){nativeSubmit();return}}handleVoteError(res.status,data);return}
 if(data.ok!==true)throw Error('未收到成功回执');
 acceptReceipt(pending.ids,data.posterToken);
-}catch(e){$('err').textContent='暂时未收到服务器确认。原选票已保留，可再次提交或点击下方「兼容提交」，不会重复计票。';$('backupPanel').hidden=false;if(inApp&&pending)nativeSubmit()}
+}catch(e){if(await recoverReceipt(pending))return;$('err').textContent='暂时未收到服务器确认。原选票已保留，可再次提交或点击下方「兼容提交」，不会重复计票。';$('backupPanel').hidden=false;if(inApp&&pending)nativeSubmit()}
 finally{sending=false;$('send').disabled=nativeNavigating||blocked||!!receipt;$('nativeSend').disabled=nativeNavigating||blocked||!!receipt;$('cancel').disabled=false;$('send').textContent=pending?'重试原选票':'确认提交';if(!blocked&&!receipt&&pending)$('backupPanel').hidden=false;render()}
 };
 function restoreNativeResult(){
@@ -338,6 +347,7 @@ $('share').onclick=async()=>{if(!blob)return;try{await navigator.share({files:[n
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(publicLink);$('shareStatus').textContent='已复制投票链接'}catch{window.prompt('复制投票链接',publicLink)}};
 receipt=readReceipt();pending=readPending();if(!receipt&&!pending){const basic=$('basicBallot');if(basic){for(const item of basic.querySelectorAll('input[name="ids"]:checked')){const id=Number(item.value);if(byId.has(id)&&selected.size<6)selected.add(id)}}}filters();if(!receipt&&pending)restorePending();else render();if(!restoreNativeResult()&&!restoreFromNavigation()&&receipt){savePending(null);showReceipt()}$('nativeFallback').hidden=true;$('basicVote').hidden=true;document.body.classList.remove('vote-boot');document.body.classList.add('vote-ready');window.__VOTE_READY=true;async function checkNetworkVote(){if(receipt||pending||sending||nativeNavigating||blocked||selected.size||!api())return;try{const {res,data}=await fetchTimed(api()+'/api/vote-status',{cache:'no-store'},5000);if(res.ok&&data.round==='round2'&&data.voted===true&&!pending&&!sending&&!receipt){blocked=true;$('networkVoted').hidden=false;render()}}catch{}}
 setTimeout(checkNetworkVote,inApp?8000:2500);
+if(!receipt&&pending&&pending.requestId){const original=pending;setTimeout(()=>{if(!sending&&!nativeNavigating&&!receipt&&pending===original)recoverReceipt(original)},900)}
 window.addEventListener('pageshow',()=>{nativeNavigating=false;if(!sending){$('nativeSend').disabled=blocked||!!receipt;$('send').disabled=blocked||!!receipt}});
 $('compatText').textContent='QQ打开或提交卡顿？试试';$('download').textContent=saveLabel;$('albumSaveNear').textContent=saveLabel;$('rankDownload').textContent=saveLabel;
 
