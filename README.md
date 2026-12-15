@@ -20,3 +20,6 @@ GitHub Pages main 根目录，Cloudflare Worker 由 GitHub 自动部署，D1 绑
 
 ## v16 提交兼容性
 普通 fetch 失败时改用 XHR 重试；QQ 确认框提供原生 POST 表单备用路径（同一轮次、同一请求凭证、同一计票表），成功后 303 回 GitHub 并恢复回执。请求凭证同时保存在 localStorage/sessionStorage（可用时）。去掉跨请求共享未完成的 D1 Promise，重试查询走主库会话。保留现有数据与 IP 去重，不将失败误报为成功。health 版本 web-v16-submit-fallback。
+
+## v17 跨应用网络去重
+QQ、微信、普通浏览器和两种入口共用 round2 表。服务端归一化 IPv4/IPv6、IPv4-mapped IPv6，Cloudflare pseudo IPv4 时使用其真实 IPv6 头；新 IPv6 选票按 /64 网段去重，兼容原有完整 IP 哈希。用同一条条件 INSERT 原子检查哈希别名及主键。打开页面非阻塞查询网络资格，不影响提交失败重试。旧选票保留；此前只存完整 IP 哈希，无法逆推旧 IPv6 网段，不同出口也无法匿名识别同一设备。共用网段可能限制不同用户，严格一人一票需身份验证。health: web-v17-network-dedup。
