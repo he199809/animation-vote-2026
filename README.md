@@ -11,3 +11,6 @@ GitHub Pages main 根目录，Cloudflare Worker 由 GitHub 自动部署，D1 绑
 
 ## 提交可靠性更新
 新选票写入 ballots_v4，旧三表保持不变并统一去重统计。客户端持久化随机请求凭证，网络中断后重试同一选票不会重复计票。支持简单 text/plain JSON 请求以减少跨域预检；保留旧 application/json 客户端支持。热实例缓存稳定 HMAC 密钥与已初始化表状态，QQ 图片上传与投票分离。健康检查版本 web-v13-reliable-vote。
+
+## 新一轮投票（round2）
+移除苍兰诀2（ID 45），其余 ID 不变，共77部；2–6票，每 IP 一次。新榜单仅统计新表 ballots_round2，旧表原样归档，不再限制新一轮投票。旧页面请求必须刷新到新轮次，客户端使用新的回执及暂存键，避免旧选票误提交。分享图和复制链接使用 Cloudflare 入口。健康检查 web-v14-round2。不要删除或重建 ballots_round2 或更换密钥。
