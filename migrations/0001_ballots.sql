@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS ballots (ip_key TEXT PRIMARY KEY NOT NULL, ids TEXT NOT NULL CHECK(json_valid(ids) AND json_type(ids)='array' AND json_array_length(ids) BETWEEN 1 AND 4), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
