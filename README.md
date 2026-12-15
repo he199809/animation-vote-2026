@@ -23,3 +23,6 @@ GitHub Pages main 根目录，Cloudflare Worker 由 GitHub 自动部署，D1 绑
 
 ## v17 跨应用网络去重
 QQ、微信、普通浏览器和两种入口共用 round2 表。服务端归一化 IPv4/IPv6、IPv4-mapped IPv6，Cloudflare pseudo IPv4 时使用其真实 IPv6 头；新 IPv6 选票按 /64 网段去重，兼容原有完整 IP 哈希。用同一条条件 INSERT 原子检查哈希别名及主键。打开页面非阻塞查询网络资格，不影响提交失败重试。旧选票保留；此前只存完整 IP 哈希，无法逆推旧 IPv6 网段，不同出口也无法匿名识别同一设备。共用网段可能限制不同用户，严格一人一票需身份验证。health: web-v17-network-dedup。
+
+## v18 QQ 直接回执
+兼容 POST 表单提交成功后直接返回 Worker 内嵌成功页，不再跳回 GitHub；失败时同一页面恢复原请求凭证，避免重新选票。数据库初始化也纳入兼容错误处理。保留原有计票表与所有去重规则，正常投票仍从 GitHub 主入口开始。health: web-v18-qq-direct-receipt。
