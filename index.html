@@ -15,7 +15,7 @@ dialog[open]{z-index:50}dialog.fallback-dialog[open]{position:fixed;inset:50% au
 .rank-direct{display:block;width:100%;margin:10px 0;min-height:46px;touch-action:manipulation}.poster-area>.rank-direct{margin-top:0}
 </style><link rel="dns-prefetch" href="//animation-vote-2026.heli457715046.workers.dev"><link rel="preconnect" href="https://animation-vote-2026.heli457715046.workers.dev" crossorigin></head><body>
 <div class="shell"><div class="mast"><span>◉ 国创动画年度票选</span><span>AUDIENCE CHOICE / 2026</span></div><header class="hero"><div class="kicker">THE YEAR IN ANIMATION · 观众选择</div><h1>2026年度<br><span>十佳国产动画</span></h1><p>这一年，哪些故事值得被记住？为你的年度心动之作投票。</p><div class="stats"><div><b>77</b><span>部候选</span></div><div><b>2–6</b><span>票 / 每 IP</span></div><div><b>10</b><span>年度十佳</span></div></div></header><div id="compatEntry" style="margin:10px 0;padding:10px 12px;border:1px solid #e1dbcf;border-radius:9px;background:#fffdf8;font-size:13px"><span id="compatText">正在加载投票功能；若一直未显示，请使用</span> <a href="https://he199809.github.io/animation-vote-2026/lite.html" style="color:#b23d2d;font-weight:bold">QQ轻量版</a> · <a href="https://animation-vote-2026.heli457715046.workers.dev/lite" style="color:#b23d2d">备用入口</a></div><noscript><p>当前浏览器未运行 JavaScript，请使用上方 QQ 轻量版投票。</p></noscript>
-<main><nav class="tabs"><button id="voteTab" class="tab active" aria-current="page">参与投票</button><button id="posterTab" class="tab" hidden>我的分享图</button><button id="rankTab" class="tab">实时榜单</button></nav>
+<main><div id="nativeFallback" hidden></div><nav class="tabs"><button id="voteTab" class="tab active" aria-current="page">参与投票</button><button id="posterTab" class="tab" hidden>我的分享图</button><button id="rankTab" class="tab">实时榜单</button></nav>
 <section id="success" class="success" hidden><div><div class="badge">✓ 投票已提交</div><h2>我的年度动画选择</h2><p class="sub">感谢参与！保存专属选票海报，邀请朋友一起投票。</p><ol class="receipt-list" id="receiptList"></ol><div class="actions"><button id="download" class="btn primary" disabled>保存高清图片</button><button id="share" class="btn" hidden>分享图片</button><button id="copy" class="btn">复制投票链接</button></div><p id="shareStatus" class="notice" role="status"></p><div class="actions"><button id="goRank" class="btn subtle">查看实时榜单 →</button></div></div><div class="poster-area"><button type="button" id="goRankShare" class="btn primary rank-direct">查看榜单并生成分享图 →</button><button type="button" id="goCandidates" class="btn browse-all-btn"><span aria-hidden="true">‹</span> 查看全部作品 <span class="browse-count">77部</span></button><p class="save-hint" id="saveHint"><strong>长按海报即可尝试保存</strong><br>也可以使用下方按钮下载原图。</p><div class="poster"><img id="preview" alt="我的年度动画选票海报" loading="eager" decoding="async"></div><div class="poster-tools"><button type="button" id="albumSaveNear" class="btn primary" disabled>保存到相册</button><a id="openOriginal" class="btn" hidden rel="noreferrer">打开原图 · 长按保存</a><button id="retryOriginal" class="btn" hidden>重新准备原图</button><button id="copyOriginal" class="btn" hidden>复制原图链接</button><button id="localDownload" type="button" class="btn">备用本地下载</button></div><p class="poster-note">1080 × 1440 · PNG</p><button type="button" id="goCandidatesBottom" class="btn browse-all-btn browse-all-bottom"><span aria-hidden="true">‹</span> 查看全部作品 <span class="browse-count">77部</span></button></div></section>
 <section id="vote"><p id="networkVoted" class="notice" role="status" hidden>该网络在本轮已投票（QQ、微信及浏览器共用投票资格），可查看实时榜单。</p><h2 id="voteHeading">选择你的年度动画</h2><p class="sub" id="voteIntro">参选范围：2025年12月1日 — 2026年11月30日。请选择至少两部、最多六部。</p><div id="receiptBrowse" class="browse-notice" hidden><div><strong>✓ 本轮投票已完成</strong><p>可继续浏览、搜索和筛选候选作品；已投作品保留标记，选票不能修改。</p></div><button id="goPoster" class="btn">查看我的分享图</button></div><input class="search" id="search" type="search" placeholder="搜索动画名称，例如：剑来" aria-label="搜索动画名称"><div id="filters" class="filters"></div><div class="list-head"><span id="matches"></span><button id="only" class="linkbtn" aria-pressed="false">只看已选</button></div><div id="cards" class="cards"></div><p class="fine">无需登录，同一公网 IP 或 IPv6 /64 网段限提交一次，每部限投一票。共享网络可能共用投票资格。本轮重新开放投票；请选择 2–6 部。跨 QQ、微信以服务器收到的网络地址统一去重；不同网络出口无法保证识别同一人。海报不包含 IP 地址。QQ 等内置浏览器可能自动上传海报以便长按保存，原图链接无预设失效时间，获得链接的人可长期查看；请按需分享。</p></section>
 <section id="rankPanel" hidden><h2>年度十佳 · 实时榜单</h2><div class="summary"><div class="metric"><small>有效选票</small><b id="voters">—</b></div><div class="metric"><small>累计票数</small><b id="total">—</b></div></div><div class="actions rank-actions"><button id="refresh" class="btn">刷新榜单</button><button id="rankShare" type="button" class="btn primary">生成榜单分享图</button></div><p id="status" class="notice" role="status"></p><div id="rankExport" class="rank-export" hidden><div class="rank-export-head"><strong>实时榜单分享图</strong><button id="closeRankExport" type="button" class="btn subtle">收起</button></div><p class="save-hint">点击保存到相册，支持的手机将打开系统图片操作面板；若没有存储图像选项，可打开高清原图后长按保存。<br>图片为生成时的榜单快照，不会自动更新。</p><img id="rankPreview" alt="年度十佳国产动画实时榜单分享图"><div class="actions"><button id="rankDownload" type="button" class="btn primary" disabled>保存高清图片</button><button id="rankNativeShare" type="button" class="btn" hidden>分享图片</button><a id="rankOriginal" class="btn" hidden rel="noreferrer">打开高清原图</a><button id="rankCopyOriginal" type="button" class="btn" hidden>复制原图链接</button><button id="rankLocalDownload" type="button" class="btn">备用本地下载</button></div><p class="poster-note" id="rankImageSize"></p><p id="rankImageStatus" class="notice" role="status"></p></div><div id="ranking" class="ranking"></div><button type="button" class="btn primary rank-direct" id="rankShareBottom">生成榜单分享图</button><p class="fine">票数相同则并列；只统计有效选票。</p></section></main></div>
@@ -30,10 +30,10 @@ let platform='全部',only=false,sending=false,blocked=false,receipt=null,blob=n
 const inApp=/\bQQ\/|MQQBrowser|MicroMessenger/i.test(navigator.userAgent||'');const mobileDevice=inApp||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const saveLabel=mobileDevice?'保存到相册':'保存高清图片';let hostedUrl='',uploading=null;
 const pendingKey='animation-vote-2026-pending-round2';let pending=null;
 function savePending(p){pending=p;for(const name of ['localStorage','sessionStorage'])try{const storage=window[name];if(p)storage.setItem(pendingKey,JSON.stringify(p));else storage.removeItem(pendingKey)}catch{}}
-function readPending(){for(const name of ['localStorage','sessionStorage'])try{const p=JSON.parse(window[name].getItem(pendingKey)||'null');if(p&&valid(p.ids)&&/^[a-f0-9]{48}$/.test(p.requestId))return p}catch{}return null}
+function readPending(){for(const name of ['localStorage','sessionStorage'])try{const p=JSON.parse(window[name].getItem(pendingKey)||'null');if(p&&valid(p.ids)&&(p.requestId===''||/^[a-f0-9]{48}$/.test(p.requestId)))return p}catch{}return null}
 function readReceipt(){for(const name of ['localStorage','sessionStorage'])try{const r=JSON.parse(window[name].getItem(receiptKey)||'null');if(r&&valid(r.ids,1))return r}catch{}return null}
 function storeReceipt(r){for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(receiptKey,JSON.stringify(r))}catch{}}
-function requestId(){return Array.from((window.crypto||window.msCrypto).getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}
+function requestId(){try{return Array.from((window.crypto||window.msCrypto).getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}catch{return ''}}
 function sameIds(a,b){return a.slice().sort((a,b)=>a-b).join(',')===b.slice().sort((a,b)=>a-b).join(',')}
 function restorePending(){if(pending){selected.clear();pending.ids.forEach(id=>selected.add(id));render()}}
 if(inApp)$('success').classList.add('in-app');
@@ -68,7 +68,7 @@ if(attempt===0){$('send').textContent='网络波动，正在安全重试…';$('
 function ensurePending(){
 const ids=[...selected];if(!valid(ids)||blocked||receipt)return false;
 if(pending&&!sameIds(pending.ids,ids)){restorePending();$('err').textContent='请重试原选票，避免重复计票。';return false}
-try{if(!pending)savePending({ids:ids.slice(),requestId:requestId()});return true}catch{$('err').textContent='当前浏览器无法生成安全提交凭证，请在系统浏览器打开。';return false}
+if(!pending)savePending({ids:ids.slice(),requestId:requestId()});if(!pending.requestId){const id=requestId();if(id)savePending({ids:pending.ids.slice(),requestId:id})}return true
 }
 function acceptReceipt(ids,token){receipt={ids:ids.slice(),date:new Date().toISOString(),posterToken:typeof token==='string'?token:''};storeReceipt(receipt);savePending(null);closeConfirm();selected.clear();only=false;render();try{showReceipt();if(inApp)$('success').scrollIntoView({block:'start'});else window.scrollTo(0,0)}catch{$('shareStatus').textContent='选票已成功计入，图片暂未生成，可刷新后重新生成。'}}
 function handleVoteError(status,data){
@@ -77,23 +77,32 @@ else if(status===409&&data.code==='ROUND_CHANGED'){savePending(null);$('backupPa
 else if(status===400||status===413){savePending(null)}
 $('err').textContent=data.error||'暂时未收到成功回执，请重试或使用兼容提交。';if(!blocked&&!receipt&&pending)$('backupPanel').hidden=false;
 }
-$('nativeSend').onclick=()=>{if(sending||!api()||!ensurePending())return;const f=document.createElement('form');f.method='POST';f.action=api()+'/api/vote';f.target='_self';const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify({ids:pending.ids,requestId:pending.requestId,round:'round2'});f.appendChild(input);document.body.appendChild(f);$('err').textContent='正在通过兼容方式提交，请勿重复点击。';$('nativeSend').disabled=true;try{f.submit();setTimeout(()=>{if(!receipt&&!blocked){$('nativeSend').disabled=false;$('err').textContent='如页面仍未跳转，可再次点击兼容提交；原选票不会重复计票。'}},10000)}catch{$('nativeSend').disabled=false;$('err').textContent='兼容提交未能打开，请重试。'}};
+let nativeNavigating=false;
+function nativeSubmit(){
+if(!pending||nativeNavigating)return false;
+const f=document.createElement('form');f.method='POST';f.action=api()+'/api/vote';f.target='_self';
+const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify({ids:pending.ids,requestId:pending.requestId||undefined,round:'round2'});f.appendChild(input);document.body.appendChild(f);
+nativeNavigating=true;$('nativeSend').disabled=true;$('send').disabled=true;$('err').textContent='正在使用兼容方式提交，请勿关闭页面。';
+try{f.submit();setTimeout(()=>{nativeNavigating=false;if(!receipt&&!blocked){$('nativeSend').disabled=false;$('send').disabled=false;$('err').textContent='如未打开结果页，可再次点击重试。原网络不会重复计票。'}},15000);return true}catch{nativeNavigating=false;f.remove();$('nativeSend').disabled=false;$('send').disabled=false;$('err').textContent='兼容提交未能打开，原选票已保留，请重试。';return false}
+}
+$('nativeSend').onclick=()=>{if(sending||nativeNavigating||!api()||!ensurePending())return;nativeSubmit()};
 $('send').onclick=async()=>{
-if(sending||!api()||!ensurePending())return;
+if(sending||nativeNavigating||!api()||!ensurePending())return;
+if(!pending.requestId){nativeSubmit();return}
 sending=true;$('send').disabled=true;$('nativeSend').disabled=true;$('cancel').disabled=true;$('send').textContent='正在提交…';$('err').textContent='';$('pendingNotice').hidden=false;$('networkTip').hidden=!inApp;render();
 try{
 const {res,data}=await sendVote(pending);
-if(!res.ok){handleVoteError(res.status,data);return}
+if(!res.ok){if(inApp&&[408,429,500,502,503,504].includes(res.status)){nativeSubmit();return}handleVoteError(res.status,data);return}
 if(data.ok!==true)throw Error('未收到成功回执');
 acceptReceipt(pending.ids,data.posterToken);
-}catch(e){$('err').textContent='暂时未收到服务器确认。原选票已保留，可再次提交或点击下方「兼容提交」，不会重复计票。';$('backupPanel').hidden=false}
-finally{sending=false;$('send').disabled=blocked||!!receipt;$('nativeSend').disabled=blocked||!!receipt;$('cancel').disabled=false;$('send').textContent=pending?'重试原选票':'确认提交';if(!blocked&&!receipt&&pending)$('backupPanel').hidden=false;render()}
+}catch(e){$('err').textContent='暂时未收到服务器确认。原选票已保留，可再次提交或点击下方「兼容提交」，不会重复计票。';$('backupPanel').hidden=false;if(inApp&&pending)nativeSubmit()}
+finally{sending=false;$('send').disabled=nativeNavigating||blocked||!!receipt;$('nativeSend').disabled=nativeNavigating||blocked||!!receipt;$('cancel').disabled=false;$('send').textContent=pending?'重试原选票':'确认提交';if(!blocked&&!receipt&&pending)$('backupPanel').hidden=false;render()}
 };
 function restoreNativeResult(){
 const v=window.__VOTE_NATIVE_RESULT;if(!v)return false;delete window.__VOTE_NATIVE_RESULT;
 try{history.replaceState(null,'','/')}catch{}
 const p=v.pending;
-if(v.ok===true&&valid(v.ids)&&/^[a-f0-9]{48}$/.test(v.requestId)&&/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(v.posterToken)){
+if(v.ok===true&&valid(v.ids)&&/^[a-f0-9]{48}$/.test(v.requestId)&&(v.posterToken===''||/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(v.posterToken))){
 acceptReceipt(v.ids,v.posterToken);return true;
 }
 if(!receipt&&p&&valid(p.ids)&&/^[a-f0-9]{48}$/.test(p.requestId)){savePending(p);restorePending();$('submit').click();handleVoteError(v.status||503,v);if(!blocked&&pending)$('backupPanel').hidden=false;render();return true;}
@@ -105,7 +114,7 @@ const hash=location.hash; if(!hash.startsWith('#vote-receipt=')&&!hash.startsWit
 let value;try{value=JSON.parse(decodeURIComponent(hash.slice(hash.indexOf('=')+1)))}catch{return false}
 try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 if(hash.startsWith('#vote-receipt=')){
-if(!receipt&&value&&valid(value.ids)&&/^[a-f0-9]{48}$/.test(value.requestId)&&/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(value.posterToken)&&(!pending||(pending.requestId===value.requestId&&sameIds(pending.ids,value.ids)))){acceptReceipt(value.ids,value.posterToken);return true}
+if(!receipt&&value&&valid(value.ids)&&/^[a-f0-9]{48}$/.test(value.requestId)&&(value.posterToken===''||/^[a-f0-9]{64}\.[a-f0-9]{64}$/.test(value.posterToken))&&(!pending||((!pending.requestId||pending.requestId===value.requestId)&&sameIds(pending.ids,value.ids)))){acceptReceipt(value.ids,value.posterToken);return true}
 }else if(!receipt){if(pending)restorePending();if(valid([...selected])){$('submit').click();handleVoteError(value.status||503,value);if(pending&&!blocked)$('backupPanel').hidden=false;render()}else{$('status').textContent=value.error||'请重新选择作品';alert(value.error||'请重新选择作品')}}
 return false;
 }
@@ -119,7 +128,7 @@ return {voters:Number(d.voters),total:Number(d.total),rows,at,ticket:typeof d.im
 }
 function load(){if(rankLoading)return rankLoading;rankLoading=loadRankData().finally(()=>{rankLoading=null});return rankLoading}
 async function loadRankData(){const n=++seq;$('refresh').disabled=true;$('status').textContent='正在读取有效选票…';try{if(!api())throw Error('后台尚未连接');const {res,data:d}=await fetchTimed(api()+'/api/results',{cache:'no-store'},10000);if(!res.ok)throw Error(d.error||'读取失败');if(n!==seq)return;const snap=makeRankSnapshot(d,new Date().toISOString());rankSnapshot=snap;$('voters').textContent=snap.voters;$('total').textContent=snap.total;$('ranking').innerHTML=snap.rows.map(c=>'<div class="rank"><b class="rank-num">'+String(c.rank).padStart(2,'0')+'</b><div class="rank-name">'+esc(c.title)+'<div class="bar"><span style="width:'+(100*c.votes/snap.rows[0].votes)+'%"></span></div></div><b class="rank-votes">'+c.votes+' 票</b></div>').join('')||'<div class="empty">暂无有效选票</div>';$('status').textContent='已更新 · '+new Date(snap.at).toLocaleTimeString('zh-CN');if(!$('rankExport').hidden)$('rankImageStatus').textContent='榜单已刷新；可重新生成最新分享图。'}catch(e){if(n===seq)$('status').textContent=(e.message||'读取失败')+(rankSnapshot?' · 可导出上次成功读取的榜单':'')}finally{if(n===seq){$('refresh').disabled=false;setRankButtons()}}}
-function showReceipt(){if(!receipt||!valid(receipt.ids,1))return;$('receiptList').innerHTML=receipt.ids.map(id=>'<li>'+esc(byId.get(id).title)+'</li>').join('');render();tab('poster');createPoster().catch(()=>{$('shareStatus').textContent='图片生成失败，请刷新页面重试。'})}
+function showReceipt(){if(!receipt||!valid(receipt.ids,1))return;$('receiptList').innerHTML=receipt.ids.map(id=>'<li>'+esc(byId.get(id).title)+'</li>').join('');render();tab('poster');$('shareStatus').textContent='选票已成功计入。分享图正在准备，不影响投票。';setTimeout(()=>{createPoster().catch(()=>{$('shareStatus').textContent='选票已成功计入；图片生成失败，可刷新页面重试。'})},120)}
 function paintBallot(canvas,ids){
 const rows=Math.ceil(ids.length/2),H=1440,fy=rows===1?950:1040,cardH=rows===1?270:rows===2?240:190,gap=24,top=Math.round((365+fy-rows*cardH-(rows-1)*gap)/2);canvas.width=1080;canvas.height=H;const c=canvas.getContext('2d');
 const ink='#222824',red='#b23d2d',muted='#706e64',paper='#f6f3eb',line='#ded6c7';
@@ -231,9 +240,9 @@ $('download').onclick=savePersonalAlbum;$('albumSaveNear').onclick=savePersonalA
 
 $('share').onclick=async()=>{if(!blob)return;try{await navigator.share({files:[new File([blob],'2026年度动画选票.png',{type:'image/png'})],title:'我的2026年度动画选票',text:'一起来选年度十佳国产动画！ '+publicLink})}catch(e){if(e.name!=='AbortError')$('shareStatus').textContent='此浏览器不支持直接分享图片，请先保存。'}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(publicLink);$('shareStatus').textContent='已复制投票链接'}catch{window.prompt('复制投票链接',publicLink)}};
-receipt=readReceipt();pending=readPending();filters();if(!receipt&&pending)restorePending();else render();if(!restoreNativeResult()&&!restoreFromNavigation()&&receipt){savePending(null);showReceipt()}async function checkNetworkVote(){if(receipt||pending||sending||blocked||!api())return;try{const {res,data}=await fetchTimed(api()+'/api/vote-status',{cache:'no-store'},5000);if(res.ok&&data.round==='round2'&&data.voted===true&&!pending&&!sending&&!receipt){blocked=true;$('networkVoted').hidden=false;render()}}catch{}}
-setTimeout(checkNetworkVote,inApp?2000:500);
-window.addEventListener('pageshow',()=>{if(!sending)$('nativeSend').disabled=blocked||!!receipt});
+receipt=readReceipt();pending=readPending();filters();if(!receipt&&pending)restorePending();else render();if(!restoreNativeResult()&&!restoreFromNavigation()&&receipt){savePending(null);showReceipt()}$('nativeFallback').hidden=true;window.__VOTE_READY=true;async function checkNetworkVote(){if(receipt||pending||sending||nativeNavigating||blocked||selected.size||!api())return;try{const {res,data}=await fetchTimed(api()+'/api/vote-status',{cache:'no-store'},5000);if(res.ok&&data.round==='round2'&&data.voted===true&&!pending&&!sending&&!receipt){blocked=true;$('networkVoted').hidden=false;render()}}catch{}}
+setTimeout(checkNetworkVote,inApp?8000:2500);
+window.addEventListener('pageshow',()=>{nativeNavigating=false;if(!sending){$('nativeSend').disabled=blocked||!!receipt;$('send').disabled=blocked||!!receipt}});
 $('compatText').textContent='QQ打开或提交卡顿？试试';$('download').textContent=saveLabel;$('albumSaveNear').textContent=saveLabel;$('rankDownload').textContent=saveLabel;
 
-</script></body></html>
+</script><script>(function(){if(window.__VOTE_READY)return;var t=document.getElementById('compatText');if(t)t.innerHTML='当前内核无法运行完整版，请使用无需现代脚本的';var r=document.getElementById('nativeFallback');if(r&&!r.hidden)return;if(location.hash.indexOf('#vote-receipt=')===0)return;if(/\bQQ\/|MQQBrowser|MicroMessenger/i.test(navigator.userAgent||'')){setTimeout(function(){if(!window.__VOTE_READY)location.replace(location.origin==='https://he199809.github.io'?'https://he199809.github.io/animation-vote-2026/lite.html':'/lite');},1200);}})();</script></body></html>
