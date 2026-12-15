@@ -17,3 +17,6 @@ GitHub Pages main 根目录，Cloudflare Worker 由 GitHub 自动部署，D1 绑
 
 ## GitHub 主入口与 QQ 性能优化
 主入口及新生成二维码切回 https://he199809.github.io/animation-vote-2026/ 。Worker 仍为原 API，round2、77 部候选及计票表均不变。减少选中时 DOM 重建、延迟搜索、兼容旧 dialog、同凭证自动重试、快速数据库初始化；图片预览不等待远程图加载。health 版本 web-v15-github-qq。
+
+## v16 提交兼容性
+普通 fetch 失败时改用 XHR 重试；QQ 确认框提供原生 POST 表单备用路径（同一轮次、同一请求凭证、同一计票表），成功后 303 回 GitHub 并恢复回执。请求凭证同时保存在 localStorage/sessionStorage（可用时）。去掉跨请求共享未完成的 D1 Promise，重试查询走主库会话。保留现有数据与 IP 去重，不将失败误报为成功。health 版本 web-v16-submit-fallback。
