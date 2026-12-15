@@ -29,3 +29,6 @@ QQ、微信、普通浏览器和两种入口共用 round2 表。服务端归一�
 
 ## v21 QQ 轻量模式
 GitHub lite.html 和 Worker /lite 使用原生 HTML 表单，老内核或禁用脚本也可阅读和投票；脚本可用时辅助计数、暂存请求凭证。与完整版共用 round2 表及网络去重。轻量回执在 Worker 直接生成 HTML，分享图入口返回完整版；原始主入口及二维码不变。网络无法访问两主机时本方案不能解决。health web-v21-qq-lite。
+
+## v23 长期原图链接
+本节取代此前24小时有效期说明。原图 GET/HEAD 和上传复用均不检查有效期，不再自动删除旧图。保留原 vote_posters 表、图片 ID、路径及 expires 兼容列；新图片 API 返回 expires:null。已在旧版本清理掉的图不能自动恢复，可使用原投票回执重新生成。链接持有者可长期查看，存储仍受 D1 容量和托管服务持续运行约束。投票数据及规则不变。health: web-v23-permanent-posters。
