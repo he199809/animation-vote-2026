@@ -26,3 +26,6 @@ QQ、微信、普通浏览器和两种入口共用 round2 表。服务端归一�
 
 ## v18 QQ 直接回执
 兼容 POST 表单提交成功后直接返回 Worker 内嵌成功页，不再跳回 GitHub；失败时同一页面恢复原请求凭证，避免重新选票。数据库初始化也纳入兼容错误处理。保留原有计票表与所有去重规则，正常投票仍从 GitHub 主入口开始。health: web-v18-qq-direct-receipt。
+
+## v21 QQ 轻量模式
+GitHub lite.html 和 Worker /lite 使用原生 HTML 表单，老内核或禁用脚本也可阅读和投票；脚本可用时辅助计数、暂存请求凭证。与完整版共用 round2 表及网络去重。轻量回执在 Worker 直接生成 HTML，分享图入口返回完整版；原始主入口及二维码不变。网络无法访问两主机时本方案不能解决。health web-v21-qq-lite。
