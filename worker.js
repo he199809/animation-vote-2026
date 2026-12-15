@@ -1,3 +1,4 @@
+import votingPage from './index.html';
 const allowedOrigin='https://he199809.github.io';
 function response(data,status=200,origin=allowedOrigin){return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','access-control-allow-origin':origin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type','cache-control':'no-store','vary':'Origin'}})}
 async function ipKey(ip,secret){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,enc.encode(ip.trim().toLowerCase()))),x=>x.toString(16).padStart(2,'0')).join('')}
@@ -15,7 +16,12 @@ async function getVoteSecret(env){
   return typeof saved?.value==='string'&&saved.value.length>=32?saved.value:null;
 }
 export default {async fetch(req,env){
-const origin=req.headers.get('Origin');if(origin&&origin!==allowedOrigin)return response({error:'来源不允许'},403);
+const url=new URL(req.url);
+const origin=req.headers.get('Origin');
+if(origin&&origin!==allowedOrigin&&origin!==url.origin)return response({error:'来源不允许'},403);
+if(req.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html')){
+  return new Response(votingPage.replace('<script src="api-config.js"></script>','<script>window.VOTE_API_BASE=location.origin;</script>'),{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+}
 if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'access-control-allow-origin':allowedOrigin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type','access-control-max-age':'600','vary':'Origin'}});
 const path=new URL(req.url).pathname;
 try{
