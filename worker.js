@@ -6,7 +6,18 @@ const origin=req.headers.get('Origin');if(origin&&origin!==allowedOrigin)return 
 if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{'access-control-allow-origin':allowedOrigin,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':'Content-Type','access-control-max-age':'600','vary':'Origin'}});
 const path=new URL(req.url).pathname;
 try{
-if(!env.DB||!env.IP_HASH_SECRET||env.IP_HASH_SECRET.length<32)return response({error:'投票后台尚未配置'},503);
+if(path==='/api/health'&&req.method==='GET'){
+const databaseBound=!!env.DB&&typeof env.DB.prepare==='function';
+const secretPresent=typeof env.IP_HASH_SECRET==='string'&&env.IP_HASH_SECRET.length>0;
+const secretValid=secretPresent&&env.IP_HASH_SECRET.length>=32;
+let tableReady=false;
+if(databaseBound){try{await env.DB.prepare('SELECT ip_key, ids FROM ballots LIMIT 0').all();tableReady=true}catch{}}
+const ready=databaseBound&&secretValid&&tableReady;
+return response({ready,databaseBound,secretPresent,secretValid,tableReady,version:'diagnostic-v1'},ready?200:503);
+}
+if(!env.DB||typeof env.DB.prepare!=='function')return response({error:'缺少 D1 数据库绑定 DB',code:'DB_MISSING'},503);
+if(typeof env.IP_HASH_SECRET!=='string'||!env.IP_HASH_SECRET.length)return response({error:'缺少运行时密钥 IP_HASH_SECRET',code:'SECRET_MISSING'},503);
+if(env.IP_HASH_SECRET.length<32)return response({error:'IP_HASH_SECRET 长度不足32字符',code:'SECRET_TOO_SHORT'},503);
 if(path==='/api/results'&&req.method==='GET'){
 const result=await env.DB.batch([env.DB.prepare('SELECT count(*) AS voters, coalesce(sum(json_array_length(ids)),0) AS total FROM ballots'),env.DB.prepare('SELECT CAST(j.value AS INTEGER) AS id, count(*) AS votes FROM ballots, json_each(ballots.ids) AS j GROUP BY j.value')]);
 return response({voters:result[0].results[0].voters,total:result[0].results[0].total,counts:result[1].results});
